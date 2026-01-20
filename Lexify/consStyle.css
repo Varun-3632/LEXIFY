@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    font-family:'Roboto',sans-serif;
+    padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+body{
+    background-color: rgb(23, 15, 47);color: rgb(23, 17, 55);
+    transition:background .25s,color .25s;
+}
+
+body.dark{
+    background-color: #0f0f41;
+    color: white;
+}
+.navbar {
+      display: flex;
+      align-items: center;
+      padding-top: 1rem;
+      padding-left: 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: transparent;
+      z-index: 1000;
+      transition: background 0.3s ease;
+    }
+.navbar.scrolled {
+      background-color: rgba(3,7,30,0.85);
+      backdrop-filter: blur(6px);
+}
+.navbar-logo {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   color: white;
+}
+.navbar-logo img {
+  height: 80px;
+}
+.navbar-logo p {
+  font-size: 38px;
+  font-weight: bold;
+  margin: 0;
+}
+.navbar-links {
+  list-style: none;
+  margin-left: auto;
+  margin-right: 3rem;
+  display: inline-flex;
+  gap: 4rem;
+}
+
+.navbar-score {
+    margin-right: 4rem;
+}
+.navbar-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+  padding: 5px 0;
+}
+.navbar-links li a::after {
+  content:"";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #120e4c;
+  transition: width 0.3s ease;
+}
+ .navbar-links li a:hover::after { width: 100%; }
+.navbar-score button {
+  background-color: #1e1c3b;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  width: 90px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+.hero {
+  width: 100%;
+  padding: 10rem 4rem 0 6rem;
+  text-align: left;
+  color: white;
+}
+
+.hero pre{
+  font-size: 120px;   /* much larger */
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 3px 3px 20px rgba(0,0,0,0.9);
+}
+
+.hero pre span {
+  color: #1983ad; /* highlight Lexify in blue */
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  column-gap: 6rem; 
+  margin-top: 100px; /* to avoid overlap with navbar */
+}
+
+.panel {
+  position: relative;
+  height: 300px;
+  width: 85%; /* full page height */
+  background: rgba(3,7,30,0.8); /* semi-transparent so finisher shows behind */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  border-radius: 9px;
+  margin-top: 3rem;
+  transition: transform 0.4s ease, background 0.3s ease;
+}
+
+.panel h {
+  position: absolute;
+  left: 6rem;
+  top: 50%;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.panel p {
+  position: absolute;
+  padding-top: 2rem;
+  top: 2rem;
+  right: 2rem;
+  width: 200px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-right: 6rem;
+}
+
+.panel-btn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+}
+
+#chatSec{
+  margin-bottom: 3rem;
+}
+
+.panel:hover .cta-text {
+  transform: translateX(-12px);
+}
+
+.panel:hover .cta-icon {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.cta-btn {
+  position: relative;
+  width: 200px;
+  height: 60px;
+  border: none;
+  border-radius: 5px;
+  background-color: #030103;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-right: 6rem;
+}
+
+.cta-text {
+  transition: transform 0.25s cubic-bezier(.2,.9,.3,1);
+}
+
+.cta-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(.2,.9,.3,1), opacity 0.25s ease;
+  font-size: 16px;
+}
+#aboutSec {
+  margin-top: 6rem;
+  padding: 2rem;
+  background: rgba(3,7,30,0.9);
+  height: 370px;
+  width: 100%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  justify-content: flex-start;
+  text-align: center;
+}
+
+#aboutSec h {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+#aboutSec p {
+  max-width: 800px; 
+  font-size: 18px;
+  line-height: 1.6;
+}

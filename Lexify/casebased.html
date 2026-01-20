@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Criminal Law Quiz</title>
+    <link rel="stylesheet" href="casebased.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚖️ Indian Criminal Law Quiz</h1>
+            <p>Test Your Knowledge of IPC & Criminal Procedure</p>
+        </div>
+        
+        <div id="startScreen" class="start-screen">
+            <div class="start-description">
+                Test your comprehensive knowledge of the Indian Penal Code, Criminal Procedure Code, and landmark Supreme Court cases. This assessment covers 10 challenging scenarios across various legal concepts.
+            </div>
+            <button class="start-btn" onclick="startQuiz()">Begin Assessment</button>
+        </div>
+        
+        <div id="quizScreen" class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            
+            <div class="question-header">
+                <div class="question-counter" id="questionCounter">Question 1 of 10</div>
+                <div class="timer" id="timer">⏱️ 00:00</div>
+            </div>
+            
+            <div class="question-card" id="questionCard">
+            </div>
+            
+            <div class="answer-options" id="answerOptions">
+            </div>
+            
+            <div class="explanation" id="explanation">
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+                <button class="nav-btn primary" id="submitBtn" onclick="submitAnswer()">Submit Answer</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+            </div>
+        </div>
+        
+        <div id="resultsScreen" class="results-screen">
+            <h2>Quiz Complete!</h2>
+            <div class="score-circle" id="scoreCircle">0/10</div>
+            <div id="scoreAnalysis"></div>
+            <button class="nav-btn primary" onclick="restartQuiz()">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script src="casebased.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Flow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f9;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+    h1, h2 {
+      margin-bottom: 15px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .hidden {
+      display: none;
+    }
+    .quote {
+      font-style: italic;
+      color: #555;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="title">Get Started</h1>
+    <div id="content">
+      <button onclick="nextStep('quick')">Get Started</button>
+      <button onclick="nextStep('quick')">Existing Account</button>
+    </div>
+  </div>
+
+  <script>
+    const steps = {
+      quick: {
+        title: "Quick Questions",
+        content: `<button onclick="nextStep('language')">Continue</button>`
+      },
+      language: {
+        title: "Preferred Language",
+        content: `<button onclick="nextStep('preamble')">English</button>
+                  <button onclick="nextStep('preamble')">Other</button>`
+      },
+      preamble: {
+        title: "Fresh Start",
+        content: `<p>Welcome! 🚀</p>
+                  <button onclick="nextStep('goals')">Continue</button>`
+      },
+      goals: {
+        title: "Daily Learning Goals",
+        content: `<button onclick="nextStep('achieve')">3 min/day - Casual</button>
+                  <button onclick="nextStep('achieve')">10 min/day - Regular</button>
+                  <button onclick="nextStep('achieve')">15 min/day - Serious</button>
+                  <button onclick="nextStep('achieve')">30 min/day - Intense</button>`
+      },
+      achieve: {
+        title: "What You Can Achieve in 3 Months",
+        content: `<ul style="text-align:left">
+                    <li>Awareness about your insights</li>
+                    <li>Academic help with audio lessons</li>
+                    <li>Increase in critical thinking</li>
+                    <li>Clear understanding of governance</li>
+                  </ul>
+                  <button onclick="nextStep('buffer')">Continue</button>`
+      },
+      buffer: {
+        title: "Buffer Time",
+        content: `<p class="quote">"Education is the most powerful weapon."</p>
+                  <button onclick="nextStep('chapter')">Continue</button>`
+      },
+      chapter: {
+        title: "Chapter 1 - Level 1",
+        content: `<p>Let's Begin! 📘</p>`
+      }
+    };
+
+    function nextStep(step) {
+      document.getElementById("title").innerHTML = steps[step].title;
+      document.getElementById("content").innerHTML = steps[step].content;
+    }
+  </script>
+
+</body>
+</html>
